@@ -9,6 +9,9 @@ These WinampNowPlayingToFile plugins take the form of .NET DLLs that implement a
     - [JetBrains Rider](https://www.jetbrains.com/rider/download/)
     - [.NET SDK](https://dotnet.microsoft.com/en-us/download) and a text editor
 
+## Sample plugin
+The sample [ScreensaverChanger](https://github.com/Aldaviva/WinampNowPlayingToFile/tree/master/ScreensaverPlugin) plugin sets the Windows screensaver to My Pictures Slideshow while Winamp is playing, so I can see the album art this plugin extracted. Otherwise, when Winamp is not playing and there is no album art to show, it sets the screensaver back to Mystify.
+
 ## Creating a plugin
 1. Create a new C# library project, targeting .NET Framework 4.7.2.
 1. Declare a dependency on the [`WinampNowPlayingToFile.Abstractions`](https://www.nuget.org/packages/WinampNowPlayingToFile.Abstractions/) package.
