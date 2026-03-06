@@ -73,5 +73,5 @@ These WinampNowPlayingToFile plugins take the form of .NET DLLs that implement a
 1. Copy the DLLs (such as `WinampNowPlayingToFile.Plugins.MyPlugin.dll`) and other required files from `bin\Debug\net472\publish\` to `%ProgramFiles(x86)%\Winamp\plugins\WinampNowPlayingToFile\`, which you will have to create if it doesn't already exist.
 1. Start Winamp.
 
-## Debugging
+## Debugging a plugin
 You can debug WinampNowPlayingToFile and its plugins in Visual Studio by clicking Debug › Attach to Process… and choosing `Winamp.exe`.
