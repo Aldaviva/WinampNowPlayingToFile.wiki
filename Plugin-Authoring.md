@@ -70,5 +70,5 @@ These WinampNowPlayingToFile plugins take the form of .NET DLLs that implement a
    dotnet publish
    ```
 1. Exit Winamp.
-1. Copy the DLLs (such as `WinampNowPlayingToFile.Plugins.MyPlugin.dll`) and other required files from `bin\Debug\net472\publish\` to `C:\Program Files (x86)\Winamp\plugins\WinampNowPlayingToFile\`, which you will have to create if it doesn't already exist.
+1. Copy the DLLs (such as `WinampNowPlayingToFile.Plugins.MyPlugin.dll`) and other required files from `bin\Debug\net472\publish\` to `%ProgramFiles(x86)%\Winamp\plugins\WinampNowPlayingToFile\`, which you will have to create if it doesn't already exist.
 1. Start Winamp.
