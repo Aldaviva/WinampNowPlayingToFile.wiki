@@ -14,58 +14,63 @@ The sample [ScreensaverChanger](https://github.com/Aldaviva/WinampNowPlayingToFi
 
 ## Creating a plugin
 1. Create a new C# library project, targeting .NET Framework 4.7.2.
-1. Declare a dependency on the [`WinampNowPlayingToFile.Abstractions`](https://www.nuget.org/packages/WinampNowPlayingToFile.Abstractions/) package.
-    |📄 MyPlugin.csproj|
-    |-|
-    ```xml
-    <Project Sdk="Microsoft.NET.Sdk">
+2. Declare a dependency on the [`WinampNowPlayingToFile.Abstractions`](https://www.nuget.org/packages/WinampNowPlayingToFile.Abstractions/) package.
 
-        <PropertyGroup>
-            <TargetFramework>net472</TargetFramework>
-            <AssemblyName>WinampNowPlayingToFile.Plugins.$(MSBuildProjectName)</AssemblyName>
-            <RootNamespace>$(AssemblyName)</RootNamespace>
-            <Nullable>enable</Nullable>
-            <ImplicitUsings>enable</ImplicitUsings>
-            <LangVersion>latest</LangVersion>
-            <Authors>My Name</Authors>
-            <Copyright>© 2026 $(Authors)</Copyright>
-            <Company>$(Authors)</Company>
-            <DebugType>embedded</DebugType>
-            <EnableDynamicLoading>true</EnableDynamicLoading>
-        </PropertyGroup>
+> [!IMPORTANT]  
+> Make sure to set the `ExcludeAssets` attribute of the `PackageReference` to `runtime`, otherwise WinampNowPlayingToFile could load two different copies of this library, which would prevent it from discovering or loading your plugin.
 
-        <ItemGroup>
-            <PackageReference Include="WinampNowPlayingToFile.Abstractions" Version="0.0.0" ExcludeAssets="runtime" />
-        </ItemGroup>
+|📄 MyPlugin.csproj|
+|-|
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
 
-    </Project>
-    ```
-1. Create a class that implements the [`IWinampNowPlayingToFilePlugin`](https://github.com/Aldaviva/WinampNowPlayingToFile/blob/master/Abstractions/Plugins/WinampNowPlayingToFilePlugin.cs) interface.
-1. Provide your custom logic to run when the Winamp playback status or song changes in the `OnSongUpdated(Song?, Status)` method.
-1. Optionally provide process-lifetime initialization and cleanup logic in the class' constructor and [`IDisposable.Dispose`](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netframework-4.7.2) methods, respectively.
-    |📄 MyPlugin.cs|
-    |-|
-    ```cs
-    using WinampNowPlayingToFile.Data;
+    <PropertyGroup>
+        <TargetFramework>net472</TargetFramework>
+        <AssemblyName>WinampNowPlayingToFile.Plugins.$(MSBuildProjectName)</AssemblyName>
+        <RootNamespace>$(AssemblyName)</RootNamespace>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <Authors>My Name</Authors>
+        <Copyright>© 2026 $(Authors)</Copyright>
+        <Company>$(Authors)</Company>
+        <DebugType>embedded</DebugType>
+        <EnableDynamicLoading>true</EnableDynamicLoading>
+    </PropertyGroup>
 
-    namespace WinampNowPlayingToFile.Plugins.MyPlugin;
+    <ItemGroup>
+        <PackageReference Include="WinampNowPlayingToFile.Abstractions" Version="0.0.1" ExcludeAssets="runtime" />
+    </ItemGroup>
 
-    public class MyPlugin: IWinampNowPlayingToFilePlugin, IDisposable {
+</Project>
+```
+3. Create a class that implements the [`IWinampNowPlayingToFilePlugin`](https://github.com/Aldaviva/WinampNowPlayingToFile/blob/master/Abstractions/Plugins/WinampNowPlayingToFilePlugin.cs) interface.
+4. Provide your custom logic to run when the Winamp playback status or song changes in the `OnSongUpdated(Song?, Status)` method.
+5. Optionally provide process-lifetime initialization and cleanup logic in the class' constructor and [`IDisposable.Dispose`](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netframework-4.7.2) methods, respectively.
 
-        public MyPlugin() {
-            // optional initialization logic when Winamp launches
-        }
+|📄 MyPlugin.cs|
+|-|
+```cs
+using WinampNowPlayingToFile.Data;
 
-        public void OnSongUpdated(Song? currentSong, Status playbackStatus) {
-            // logic when song or playback status changes
-        }
+namespace WinampNowPlayingToFile.Plugins.MyPlugin;
 
-        public void Dispose() {
-            // optional cleanup logic when Winamp exits
-        }
+public class MyPlugin: IWinampNowPlayingToFilePlugin, IDisposable {
 
+    public MyPlugin() {
+        // optional initialization logic when Winamp launches
     }
-    ```
+
+    public void OnSongUpdated(Song? currentSong, Status playbackStatus) {
+        // logic when song or playback status changes
+    }
+
+    public void Dispose() {
+        // optional cleanup logic when Winamp exits
+    }
+
+}
+```
 
 ## Deploying a plugin
 1. [Compile](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish) the project.
