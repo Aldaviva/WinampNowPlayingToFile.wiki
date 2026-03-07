@@ -17,7 +17,7 @@ The sample [ScreensaverChanger](https://github.com/Aldaviva/WinampNowPlayingToFi
 2. Declare a dependency on the [`WinampNowPlayingToFile.Abstractions`](https://www.nuget.org/packages/WinampNowPlayingToFile.Abstractions/) package.
 
 > [!WARNING]  
-> Make sure to set the `ExcludeAssets` attribute of the `PackageReference` to `runtime`, otherwise WinampNowPlayingToFile could load two different copies of this library, which would prevent it from discovering or loading your plugin.
+> Make sure to set the `ExcludeAssets` attribute of the `PackageReference` to `runtime`, otherwise WinampNowPlayingToFile could load two different copies of that library, which would prevent it from discovering or loading your plugin.
 
 |📄 MyPlugin.csproj|
 |-|
