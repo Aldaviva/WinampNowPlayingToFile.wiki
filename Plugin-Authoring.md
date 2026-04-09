@@ -3,7 +3,7 @@ Winamp supports plugins to extend its functionality, and WinampNowPlayingToFile 
 These WinampNowPlayingToFile plugins take the form of .NET DLLs that implement an interface from a shared library and are located in the `<Winamp installation directory>\plugins\WinampNowPlayingToFile\` directory.
 
 ## Prerequisites
-- .NET development environment
+- .NET development environment, such as any one of
     - [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/community/) with .NET Desktop Development workload
     - [Visual Studio Code](https://code.visualstudio.com/Download) with the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
     - [JetBrains Rider](https://www.jetbrains.com/rider/download/)
